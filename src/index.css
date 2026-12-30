@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0a0a0a;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d4 #f5f5f5;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #f5f5f5;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #d4d4d4;
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #a3a3a3;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monochrome editorial entrance & micro-interaction animations */
+@keyframes cf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cf-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cf-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cf-crab-scuttle {
+  0% {
+    transform: translate3d(-14vw, 0, 0);
+  }
+  44% {
+    transform: translate3d(68vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(66vw, 0, 0);
+  }
+  94% {
+    transform: translate3d(-12vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-14vw, 0, 0);
+  }
+}
+
+@keyframes cf-crab-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0, -3px, 0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(0, -1px, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(0, -3px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes cf-claw-left {
+  0%,
+  72%,
+  100% {
+    transform: rotate(0deg);
+  }
+  80% {
+    transform: rotate(-16deg);
+  }
+  86% {
+    transform: rotate(6deg);
+  }
+  92% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes cf-claw-right {
+  0%,
+  66%,
+  100% {
+    transform: rotate(0deg);
+  }
+  74% {
+    transform: rotate(18deg);
+  }
+  82% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes cf-leg-a {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes cf-leg-b {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes cf-eye-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes cf-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0);
+  }
+}
+
+@keyframes cf-pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.cf-animate-up {
+  animation: cf-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cf-animate-in {
+  animation: cf-fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cf-delay-1 {
+  animation-delay: 80ms;
+}
+
+.cf-delay-2 {
+  animation-delay: 160ms;
+}
+
+.cf-delay-3 {
+  animation-delay: 240ms;
+}
+
+.cf-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cf-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.cf-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.cf-crab-track {
+  animation: cf-crab-scuttle 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cf-crab-body {
+  animation: cf-crab-bob 1s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.cf-crab-claw-l {
+  animation: cf-claw-left 4s ease-in-out infinite;
+  transform-origin: 68px 82px;
+}
+
+.cf-crab-claw-r {
+  animation: cf-claw-right 4.6s ease-in-out infinite;
+  transform-origin: 172px 82px;
+}
+
+.cf-leg-a {
+  animation: cf-leg-a 0.55s ease-in-out infinite;
+}
+
+.cf-leg-b {
+  animation: cf-leg-b 0.55s ease-in-out infinite;
+}
+
+.cf-eye {
+  animation: cf-eye-blink 4.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.cf-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: cf-shimmer 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.cf-card-hover {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cf-card-hover:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-animate-up,
+  .cf-animate-in,
+  .cf-marquee-track,
+  .cf-crab-track,
+  .cf-crab-body,
+  .cf-crab-claw-l,
+  .cf-crab-claw-r,
+  .cf-leg-a,
+  .cf-leg-b,
+  .cf-eye,
+  .cf-shimmer::after {
+    animation: none !important;
+  }
+}

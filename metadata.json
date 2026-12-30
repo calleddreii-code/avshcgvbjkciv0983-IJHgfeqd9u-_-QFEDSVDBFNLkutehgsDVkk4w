@@ -1,0 +1,6 @@
+{
+  "name": "Crustfuscate",
+  "description": "Protected-mode Lua and Luau obfuscator workbench with pure-JS pipeline modules and synthesized runtime assets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
